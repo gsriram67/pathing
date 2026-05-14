@@ -34,7 +34,17 @@ body {
         fill-opacity: 50%;
         stroke: whitesmoke;
         pointer-events: auto;
+        fill: var(--color);
     }
+}
+
+#map circle,
+.legend > div {
+    --color-departures: darkcyan;
+    --color-arrivals: darkorange;
+    --color: color-mix(in oklch,
+            var(--color-departures) calc(100% * var(--departure-ratio)),
+            var(--color-arrivals));
 }
 
 header {
@@ -53,4 +63,31 @@ header {
     time {
         display: block;
     }
+}
+
+.legend {
+    display: flex;
+    gap: 1px;
+    width: 100%;
+}
+
+.legend > div {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background-color: var(--color);
+    color: white;
+    padding: 0.3em 1em;
+}
+
+.legend > div:first-child {
+    justify-content: flex-start;
+}
+
+.legend > div:nth-child(2) {
+    justify-content: center;
+}
+
+.legend > div:last-child {
+    justify-content: flex-end;
 }

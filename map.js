@@ -89,7 +89,7 @@ map.on('load', async () => {
         .scaleSqrt()
         .domain([0, d3.max(stations, (d) => d.totalTraffic)])
         .range([0, 25]);
-
+    let stationFlow = d3.scaleQuantize().domain([0, 1]).range([0, 0.5, 1]);
     const circles = svg
         .selectAll('circle')
         .data(stations, (d) => d.short_name) // Use station short_name as the key
@@ -104,7 +104,10 @@ map.on('load', async () => {
                 .text(
                     `${d.totalTraffic} trips (${d.departures} departures, ${d.arrivals} arrivals)`,
                 );
-        });
+        })
+        .style('--departure-ratio', (d) =>
+            stationFlow(d.departures / d.totalTraffic),
+        );
 
     function updatePositions() {
         circles
@@ -135,7 +138,10 @@ map.on('load', async () => {
         circles
             .data(filteredStations, (d) => d.short_name) // Ensure D3 tracks elements correctly
             .join('circle') // Ensure the data is bound correctly
-            .attr('r', (d) => radiusScale(d.totalTraffic)); // Update circle sizes
+            .attr('r', (d) => radiusScale(d.totalTraffic)) // Update circle sizes
+            .style('--departure-ratio', (d) =>
+                stationFlow(d.departures / d.totalTraffic),
+            );
     }
     function updateTimeDisplay() {
 
