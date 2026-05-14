@@ -36,3 +36,21 @@ body {
         pointer-events: auto;
     }
 }
+
+header {
+    display: flex;
+    gap: 1em;
+    align-items: baseline;
+
+    label {
+        margin-left: auto;
+    }
+
+    em {
+        display: block;
+    }
+
+    time {
+        display: block;
+    }
+}
